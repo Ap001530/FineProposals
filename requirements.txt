@@ -8,3 +8,4 @@ seaborn
 jupyter
 mlflow
 dvc
+shap

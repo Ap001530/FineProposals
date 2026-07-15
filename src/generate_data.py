@@ -70,19 +70,19 @@ tech_match_bonus = np.where(np.isin(tech_stack, ["Unreal Engine", "Unity"]), 1.0
 
 short_lead_penalty = np.where(rfp_lead_time < 10, 1.0, 0.0)
 
-noise = np.random.normal(loc=0, scale=0.5, size=n)
+noise = np.random.normal(loc=0, scale=0.2, size=n)
 
 logit = (
-    -1.15
-    + 0.9 * relationship_score
-    - 0.6 * np.abs(price_position)
-    + 0.7 * tech_match_bonus
-    + 0.5 * portfolio_similarity
-    - 0.4 * np.abs(seniority_mix - 0.4)
-    - 0.5 * (competing_bidders / 5)
-    + 0.5 * geo_fit
-    + 0.4 * platform_cert
-    - 0.3 * short_lead_penalty
+    -1.8
+    + 1.4 * relationship_score
+    - 1.0 * np.abs(price_position)
+    + 1.1 * tech_match_bonus
+    + 0.8 * portfolio_similarity
+    - 0.6 * np.abs(seniority_mix - 0.4)
+    - 0.8 * (competing_bidders / 5)
+    + 0.8 * geo_fit
+    + 0.6 * platform_cert
+    - 0.5 * short_lead_penalty
     + noise
 )
 
